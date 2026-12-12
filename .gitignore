@@ -1,0 +1,31 @@
+# Compiled Java classes
+*.class
+
+# Java package archives
+*.jar
+*.war
+*.ear
+
+# IDE lock, backup, and temporary files
+*.java~
+*~
+*.swp
+*.tmp
+*.bak
+
+# IDE and build output folders
+.idea/
+.vscode/
+nbproject/private/
+out/
+bin/
+build/
+target/
+
+# Crash and log files
+hs_err_pid*.log
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db

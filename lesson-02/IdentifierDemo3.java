@@ -1,0 +1,22 @@
+
+
+public class IdentifierDemo3{
+
+    public static void main(String[] args){
+
+        String $name = "Sameer" ;
+        String $course = "computer science" ;
+        int _marks = 98 ;
+        boolean isRegistered = Boolean.parseBoolean(args[0]) ;
+
+        if($name == "sameer"){
+
+            //identifiers starting with $ or _ must be called with that exact same starting symbol.
+            System.out.println($name + " with " + _marks + " is registered to study " + $course ) ;
+
+        }
+        else{
+            System.out.println("you are not registered") ;
+        }
+    }
+}
