@@ -31,10 +31,12 @@ class FileUserRepository implements AccountStorage {
                 String fullName = parts[2].trim();
                 UserRole role = parseRole(parts[3].trim());
                 LocalDate createdDate = LocalDate.parse(parts[4].trim());
-                String lastLogin = parts[5].trim();
-
-
-                loadedAccounts.add(createAccountByRole(username, hash, fullName, role));
+                 UserAccount account = createAccountByRole(username, hash, fullName, role);
+                if (parts.length >= 6) {
+                    account.setCreatedDate(LocalDate.parse(parts[4].trim()));
+                    account.setLastLogin(parts[5].trim());
+                }
+                loadedAccounts.add(account);
             }
         } catch (FileNotFoundException e) {
             System.out.println("Error: Could not find user file at " + filePath);
@@ -43,19 +45,26 @@ class FileUserRepository implements AccountStorage {
         return loadedAccounts.toArray(new UserAccount[0]);
     }
 
-   @Override
+    @Override
     public void saveAccount(UserAccount account) {
-        try (FileWriter writer = new FileWriter(filePath, true)) {
-            String line = account.getUsername() + ","
-                        + account.getHashedPassword() + ","
-                        + account.getFullName() + ","
-                        + account.getRole() + ","
-                        + account.getCreatedDate() + ","
-                        + account.getLastLogin() + "\n";    
-            writer.write(line);
+        UserAccount[] existing = getAllAccounts();
+        try (FileWriter writer = new FileWriter(filePath, false)) {
+            for (UserAccount current : existing) {
+                writer.write(formatLine(current));
+            }
+            writer.write(formatLine(account));
         } catch (IOException e) {
             System.out.println("Error saving user to file: " + e.getMessage());
         }
+    }
+
+    private String formatLine(UserAccount account) {
+        return account.getUsername() + ","
+             + account.getHashedPassword() + ","
+             + account.getFullName() + ","
+             + account.getRole() + ","
+             + account.getCreatedDate() + ","
+             + account.getLastLogin() + "\n";
     }
 
         private UserRole parseRole(String roleText) {
